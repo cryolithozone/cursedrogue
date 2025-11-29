@@ -39,7 +39,7 @@ class Map:
 
     def find_coord(self, grid):
         for y in range(1, self.height, 2):
-            for x in range(1, self.height, 2):
+            for x in range(1, self.width, 2):
                 if grid[y, x] != WALL: continue
 
                 found = self.neighbors(grid, x, y)
@@ -80,15 +80,15 @@ class Map:
                 to_carve = self.find_coord(grid)
                 if to_carve == None:
                     break
-                on = to_carve[0]
-                found = to_carve[1]
-                grid[on] = SPACE
-                row = (on[1] + found[1]) // 2
-                col = (on[0] + found[0]) // 2
+                on_x, on_y = to_carve[0]
+                found_x, found_y = to_carve[1]
+                grid[on_y, on_x] = SPACE
+                row = (on_y + found_y) // 2
+                col = (on_x + found_x) // 2
                 grid[row, col] = SPACE
             else:
                 random_x, random_y = random.choice(n_walls)
-                grid[random_x, random_y] = SPACE
+                grid[random_y, random_x] = SPACE
                 row = (random_y + on_y) // 2
                 col = (random_x + on_x) // 2
                 grid[row, col] = SPACE
