@@ -5,6 +5,7 @@ class Player:
         self.symbol = "∀"
         self.name = "Nýionn"
         self.hp = 100
+        self.maxhp = 100
         self.damage = 10
 
 class Enemy:

@@ -32,7 +32,7 @@ class UI:
         self.win.clear()
         self.status.box()
         self.map.draw(self.win)
-        self.draw_status(actors)
+        self.draw_status(actors[0])
         for actor in actors:
             self.draw_actor(actor)
         self.win.refresh()
@@ -40,9 +40,10 @@ class UI:
     def post_status(self, msg):
         self.status_msg = msg
 
-    def draw_status(self, actors):
-        for line, actor in enumerate(actors):
-            self.status.addstr(line+1, 1, f"{actor.name}, pos: {actor.x},{actor.y}")
+    def draw_status(self, player):
+        self.status.addstr(1, 1, f"{player.name}")
+        self.status.addstr(2, 1, f"{player.hp}/{player.maxhp} HP")
+        self.status.addstr(3, 1, f"{player.damage} DMG")
         self.status.addstr(1, self.width // 2, self.status_msg)
 
     def draw_actor(self, actor):
