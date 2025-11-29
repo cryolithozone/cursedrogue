@@ -24,14 +24,15 @@ class Engine:
                 return target
         return None
 
-    def spawn_actors(self):
+    def spawn_actors(self, enemy_count):
         x, y = self.map.spawn()
         self.player = Player(x, y)
+        self.actors = [self.player]
 
-        x, y = self.map.spawn()
-        self.enemy = Enemy(x, y, "a")
-
-        self.actors = [self.player, self.enemy]
+        for i in range(0, enemy_count):
+            x, y = self.map.spawn()
+            enemy = Enemy(x, y, "a")
+            self.actors.append(enemy)
 
     def collision(self, actor, x, y):
         if self.map.collision(x, y):
@@ -50,7 +51,7 @@ class Engine:
             actor.y = y
 
     def run(self):
-        self.spawn_actors()
+        self.spawn_actors(5)
 
         while True:
             self.ui.update(self.actors)

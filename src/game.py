@@ -4,8 +4,8 @@ from engine import Engine
 
 def main(stdscr):
     w = 57
-    h = 24
-    ui = UI(stdscr, h, w, 5)
+    h = 34
+    ui = UI(stdscr, h, w, 9)
     game = Engine(ui)
     game.run()
 
