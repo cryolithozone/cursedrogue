@@ -1,5 +1,5 @@
 from map import Map, compass, SPACE, WALL
-from actors import Player, Enemy
+from actors import Player, Enemy, ENEMIES
 import numpy as np
 
 PATH_LIMIT = 1000
@@ -13,6 +13,7 @@ class Engine:
         self.width = self.map.width
         self.paths = np.full((self.height, self.width), PATH_LIMIT, dtype=int)
         self.alive = True
+        self.spawn_rate = 0.1
 
     # Gotta study this all
     def add_neighbors(self, neighbors, closed, near_y, near_x):
@@ -96,15 +97,20 @@ class Engine:
             if target != actor and target.x == x and target.y == y:
                 return target
         return None
-
-    def spawn_actors(self, enemy_count):
+    
+    def spawn_player(self):
         x, y = self.map.spawn()
         self.player = Player(x, y)
         self.actors = [self.player]
 
+    def spawn_actors(self, enemy_count=1):
+        x, y = self.map.spawn()
+        probs = list(map(lambda d: d["prob"], ENEMIES))
+
         for i in range(0, enemy_count):
+            enemy_kwargs = np.random.choice(ENEMIES, p=probs)
             x, y = self.map.spawn()
-            enemy = Enemy(x, y, "~")
+            enemy = Enemy(x, y, **enemy_kwargs)
             self.actors.append(enemy)
 
     def collision(self, actor, x, y):
@@ -124,6 +130,7 @@ class Engine:
             actor.y = y
 
     def run(self):
+        self.spawn_player()
         self.spawn_actors(5)
         self.move_enemies()
 
@@ -134,6 +141,8 @@ class Engine:
                 self.player, new_x, new_y
             )
             self.move_enemies()
+            if np.random.random() < self.spawn_rate:
+                self.spawn_actors()
 
         ch = self.ui.win.getch()
         while ch != ord("q"):
