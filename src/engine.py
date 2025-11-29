@@ -12,6 +12,7 @@ class Engine:
         self.height = self.map.height
         self.width = self.map.width
         self.paths = np.full((self.height, self.width), PATH_LIMIT, dtype=int)
+        self.alive = True
 
     # Gotta study this all
     def add_neighbors(self, neighbors, closed, near_y, near_x):
@@ -68,14 +69,21 @@ class Engine:
                 continue
 
             for x, y in nearby:
-                if self.paths[y, x] <= our_path and not self.actor_collision(enemy, x, y):
+                target = self.paths[y, x]
+                if target == 0:
+                    self.combat(enemy, self.player)
+                elif target <= our_path and not self.actor_collision(enemy, x, y):
                     enemy.x = x
                     enemy.y = y
                     break
 
     def death(self, target):
-        self.actors.remove(target)
-        self.ui.post_status(f"Killed {target.name}")
+        if target == self.player:
+            self.alive = False
+            self.ui.post_status("Died...")
+        else:
+            self.actors.remove(target)
+            self.ui.post_status(f"Killed {target.name}")
 
     def combat(self, actor, target):
         target.hp -= actor.damage
@@ -120,10 +128,16 @@ class Engine:
         self.spawn_actors(5)
         self.move_enemies()
 
-        while True:
+        while self.alive:
             self.ui.update(self.actors)
             new_y, new_x = self.ui.handle_input(self.player.y, self.player.x)
             self.move_actor(
                 self.player, new_x, new_y
             )
             self.move_enemies()
+
+        ch = self.ui.win.getch()
+        while ch != ord("q"):
+            self.ui.post_status("Died... hit q to quit")
+            self.ui.update(self.actors)
+            ch = self.ui.win.getch()
