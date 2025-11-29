@@ -1,14 +1,13 @@
 import curses
-import sys
-import numpy as np
-from ui import UI, Map
+from ui import UI
 from player import Player
+from map import Map
 
 class Engine:
     def __init__(self, ui):
         self.ui = ui
         self.player = Player(2, 2)
-        self.map = Map()
+        self.map = Map(self.ui.width, self.ui.height - self.ui.status_height)
         self.ui.set_map(self.map)
 
     def run(self):
@@ -21,8 +20,7 @@ class Engine:
     
 def main(stdscr):
     w = 27
-    h = 17
-    ui_map = Map()
+    h = 16
     ui = UI(stdscr, h, w, 5)
     game = Engine(ui)
     game.run()
