@@ -21,6 +21,7 @@ class UI:
             self.height - self.status_height, 
             self.begin_x
         )
+        self.status_msg = "Alive..."
         self.win.keypad(True)
 
     def set_map(self, ui_map):
@@ -36,9 +37,13 @@ class UI:
             self.draw_actor(actor)
         self.win.refresh()
 
+    def post_status(self, msg):
+        self.status_msg = msg
+
     def draw_status(self, actors):
         for line, actor in enumerate(actors):
             self.status.addstr(line+1, 1, f"Actor {line+1}, pos: {actor.x},{actor.y}")
+        self.status.addstr(1, self.width // 2, self.status_msg)
 
     def draw_actor(self, actor):
         assert self.map.map[actor.y, actor.x] != "#", f"Attempted to draw actor inside a wall (at {actor.x},{actor.y})"
