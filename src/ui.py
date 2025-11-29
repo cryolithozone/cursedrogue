@@ -26,20 +26,23 @@ class UI:
     def set_map(self, ui_map):
         self.map = ui_map
 
-    def update(self, player):
+    def update(self, actors):
         assert self.map, "No map!"
         self.win.clear()
         self.status.box()
         self.map.draw(self.win)
-        self.draw_status()
-        self.draw_player(player)
+        self.draw_status(actors[0])
+        for actor in actors:
+            self.draw_actor(actor)
         self.win.refresh()
 
-    def draw_status(self):
+    def draw_status(self, player):
         self.status.addstr(1, 1, "Stats")
+        self.status.addstr(2, 1, f"Pos: {player.x},{player.y}")
 
-    def draw_player(self, player):
-        self.win.addstr(player.y, player.x, "∀", curses.A_BOLD)
+    def draw_actor(self, actor):
+        assert self.map.map[actor.y, actor.x] != "#", f"Attempted to draw actor inside a wall (at {actor.x},{actor.y})"
+        self.win.addstr(actor.y, actor.x, actor.symbol, curses.A_BOLD)
 
     def handle_input(self, y, x):
         ch = self.win.getch()
