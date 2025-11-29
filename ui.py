@@ -2,21 +2,33 @@ import curses
 import sys
 import numpy as np
 
-MAP = np.array([
-    list("####################"),
-    list("#     ##############"),
-    list("##      ############"),
-    list("######        ######"),
-    list("############# ######"),
-    list("############# ######"),
-    list("############# ######"),
-    list("########      ######"),
-    list("########      ######"),
-    list("####################"),
-], dtype=str)
+class Map:
+    def __init__(self):
+        self.map = np.array([
+            list("####################"),
+            list("#     ##############"),
+            list("##      ############"),
+            list("######        ######"),
+            list("############# ######"),
+            list("############# ######"),
+            list("############# ######"),
+            list("########      ######"),
+            list("########      ######"),
+            list("####################"),
+        ], dtype=str)
+
+    def move_player(self, p_y, p_x, t_y, t_x):
+        if self.map[t_y, t_x] != "#":
+            return t_y, t_x
+        else:
+            return p_y, p_x
+
+    def draw(self, win):
+        for y, row in enumerate(self.map):
+            win.addstr(y, 0, "".join(row))
 
 class UI:
-    def __init__(self, stdscr, h, w, status_h):
+    def __init__(self, stdscr, ui_map, h, w, status_h):
         curses.curs_set(0)
         stdscr.clear()
         self.begin_x = 0
@@ -26,6 +38,7 @@ class UI:
         self.win = curses.newwin(
             self.height, self.width, self.begin_y, self.begin_x
         )
+        self.map = ui_map
         self.status_height = status_h
         self.status = self.win.subwin(
             self.status_height, 
@@ -38,14 +51,10 @@ class UI:
     def update(self, p_y, p_x):
         self.win.clear()
         self.status.box()
-        self.draw_map()
+        self.map.draw(self.win)
         self.draw_status()
         self.draw_player(p_y, p_x)
         self.win.refresh()
-
-    def draw_map(self):
-        for y, row in enumerate(MAP):
-            self.win.addstr(y, 0, "".join(row))
 
     def draw_status(self):
         self.status.addstr(1, 1, "Stats")
