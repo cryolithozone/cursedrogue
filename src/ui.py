@@ -27,7 +27,7 @@ class Map:
             win.addstr(y, 0, "".join(row))
 
 class UI:
-    def __init__(self, stdscr, ui_map, h, w, status_h):
+    def __init__(self, stdscr, h, w, status_h):
         curses.curs_set(0)
         stdscr.clear()
         self.begin_x = 0
@@ -37,7 +37,7 @@ class UI:
         self.win = curses.newwin(
             self.height, self.width, self.begin_y, self.begin_x
         )
-        self.map = ui_map
+        self.map = None
         self.status_height = status_h
         self.status = self.win.subwin(
             self.status_height, 
@@ -47,7 +47,11 @@ class UI:
         )
         self.win.keypad(True)
 
+    def set_map(self, ui_map):
+        self.map = ui_map
+
     def update(self, player):
+        assert self.map, "No map!"
         self.win.clear()
         self.status.box()
         self.map.draw(self.win)
