@@ -18,7 +18,7 @@ class Map:
         self.height = h
         grid = self.make_grid()
         dead_ends = self.hunt_and_kill(grid)
-        grid = self.sample_rooms(grid, dead_ends, 4, int(len(dead_ends) * 0.6))
+        grid = self.sample_rooms(grid, dead_ends, 4, int(len(dead_ends) * 0.8))
         self.hunt_and_kill(grid)
         self.render_map(grid)
 
