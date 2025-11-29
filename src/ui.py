@@ -42,7 +42,7 @@ class UI:
 
     def draw_status(self, actors):
         for line, actor in enumerate(actors):
-            self.status.addstr(line+1, 1, f"Actor {line+1}, pos: {actor.x},{actor.y}")
+            self.status.addstr(line+1, 1, f"{actor.name}, pos: {actor.x},{actor.y}")
         self.status.addstr(1, self.width // 2, self.status_msg)
 
     def draw_actor(self, actor):
