@@ -13,5 +13,5 @@ class Enemy:
         self.y = y
         self.symbol = symbol
         self.name = "Insect"
-        self.hp = "15"
-        self.damage = "5"
+        self.hp = 15
+        self.damage = 5
