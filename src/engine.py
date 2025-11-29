@@ -7,6 +7,23 @@ class Engine:
         self.map = Map(self.ui.width, self.ui.height - self.ui.status_height)
         self.ui.set_map(self.map)
 
+    def death(self, target):
+        self.actors.remove(target)
+        self.ui.post_status(f"Killed {target.name}")
+
+    def combat(self, actor, target):
+        target.hp -= actor.damage
+        if target.hp > 0:
+            self.ui.post_status(f"Hit {target.name} for {actor.damage}")
+        else:
+            self.death(target)
+
+    def actor_collision(self, actor, x, y):
+        for target in self.actors:
+            if target != actor and target.x == x and target.y == y:
+                return target
+        return None
+
     def spawn_actors(self):
         x, y = self.map.spawn()
         self.player = Player(x, y)
@@ -20,9 +37,10 @@ class Engine:
         if self.map.collision(x, y):
             return True
         
-        for target in self.actors:
-            if target != actor and target.x == x and target.y == y:
-                return True
+        target = self.actor_collision(actor, x, y)
+        if target:
+            self.combat(actor, target)
+            return True
             
         return False
     
