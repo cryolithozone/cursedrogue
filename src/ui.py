@@ -2,30 +2,6 @@ import curses
 import sys
 import numpy as np
 
-class Map:
-    def __init__(self):
-        self.map = np.array([
-            list("####################"),
-            list("#     ##############"),
-            list("##      ############"),
-            list("######        ######"),
-            list("############# ######"),
-            list("############# ######"),
-            list("############# ######"),
-            list("########      ######"),
-            list("########      ######"),
-            list("####################"),
-        ], dtype=str)
-
-    def move_player(self, player, t_y, t_x):
-        if self.map[t_y, t_x] != "#":
-            player.y = t_y
-            player.x = t_x
-
-    def draw(self, win):
-        for y, row in enumerate(self.map):
-            win.addstr(y, 0, "".join(row))
-
 class UI:
     def __init__(self, stdscr, h, w, status_h):
         curses.curs_set(0)
