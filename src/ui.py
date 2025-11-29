@@ -17,11 +17,10 @@ class Map:
             list("####################"),
         ], dtype=str)
 
-    def move_player(self, p_y, p_x, t_y, t_x):
+    def move_player(self, player, t_y, t_x):
         if self.map[t_y, t_x] != "#":
-            return t_y, t_x
-        else:
-            return p_y, p_x
+            player.y = t_y
+            player.x = t_x
 
     def draw(self, win):
         for y, row in enumerate(self.map):
@@ -48,19 +47,19 @@ class UI:
         )
         self.win.keypad(True)
 
-    def update(self, p_y, p_x):
+    def update(self, player):
         self.win.clear()
         self.status.box()
         self.map.draw(self.win)
         self.draw_status()
-        self.draw_player(p_y, p_x)
+        self.draw_player(player)
         self.win.refresh()
 
     def draw_status(self):
         self.status.addstr(1, 1, "Stats")
 
-    def draw_player(self, p_y, p_x):
-        self.win.addstr(p_y, p_x, "∀", curses.A_BOLD)
+    def draw_player(self, player):
+        self.win.addstr(player.y, player.x, "∀", curses.A_BOLD)
 
     def handle_input(self, y, x):
         ch = self.win.getch()
