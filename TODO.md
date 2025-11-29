@@ -1,10 +1,10 @@
 From simple to hard(?):
 
-- [ ] minor graphical changes
-- [ ] player health indicator
-- [ ] message queue; newest messages push oldest messages down
-- [ ] different enemies
-- [ ] continuous enemy span
+- [x] minor graphical changes
+- [x] player health indicator
+- [x] message queue; newest messages push oldest messages down
+- [x] different enemies
+- [x] continuous enemy span
 - [ ] items
 - - [ ] weapons
 - - [ ] armor
