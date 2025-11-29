@@ -1,6 +1,7 @@
 import curses
 import sys
 import numpy as np
+from collections import deque
 
 from map import WALL
 
@@ -23,8 +24,8 @@ class UI:
             self.height - self.status_height, 
             self.begin_x
         )
-        self.status_msg = "Alive..."
         self.win.keypad(True)
+        self.message_queue = deque()
 
     def set_map(self, ui_map):
         self.map = ui_map
@@ -40,13 +41,16 @@ class UI:
         self.win.refresh()
 
     def post_status(self, msg):
-        self.status_msg = msg
+        if len(self.message_queue) == self.status_height - 2:
+            self.message_queue.pop()
+        self.message_queue.appendleft(msg)
 
     def draw_status(self, player):
         self.status.addstr(1, 1, f"{player.name}")
         self.status.addstr(2, 1, f"{player.hp}/{player.maxhp} HP")
         self.status.addstr(3, 1, f"{player.damage} DMG")
-        self.status.addstr(1, self.width // 2, self.status_msg)
+        for y, message in enumerate(self.message_queue):
+            self.status.addstr(y + 1, self.width // 2, message)
 
     def draw_actor(self, actor):
         assert self.map.map[actor.y, actor.x] != WALL, f"Attempted to draw actor inside a wall (at {actor.x},{actor.y})"

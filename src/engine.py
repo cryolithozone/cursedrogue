@@ -80,7 +80,6 @@ class Engine:
     def death(self, target):
         if target == self.player:
             self.alive = False
-            self.ui.post_status("Died...")
         else:
             self.actors.remove(target)
             self.ui.post_status(f"Killed {target.name}")
