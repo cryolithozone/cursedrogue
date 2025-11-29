@@ -23,7 +23,7 @@ def draw_status(status):
     status.addstr(1, 1, "PLAYER STATS")
 
 def draw_player(win, p_y, p_x):
-    win.addstr(p_y, p_x, "🐺", curses.A_BOLD)
+    win.addstr(p_y, p_x, "∀", curses.A_BOLD)
 
 def update(win, status, p_y, p_x):
     win.clear()
