@@ -9,6 +9,9 @@ class Engine:
         self.ui = ui
         self.map = Map(self.ui.width, self.ui.height - self.ui.status_height)
         self.ui.set_map(self.map)
+        self.height = self.map.height
+        self.width = self.map.width
+        self.paths = np.full((self.height, self.width), PATH_LIMIT, dtype=int)
 
     # Gotta study this all
     def add_neighbors(self, neighbors, closed, near_y, near_x):
@@ -23,7 +26,6 @@ class Engine:
         height = self.map.height
         width = self.map.width
 
-        self.paths = np.full((height, width), PATH_LIMIT)
         closed = np.copy(self.map.map)
         starting_tiles = []
         open_tiles = []
@@ -53,26 +55,23 @@ class Engine:
         for x, y in open_tiles:
             self.paths[y, x] = counter
 
-    def debug_paths(self):
-        debug_map = np.empty((self.map.height, self.map.width), dtype=str)
-
-        for y in range(0, self.map.height):
-            row = np.array(self.map.map[y])
-            for x in range(0, self.map.width):
-                level = self.paths[y, x]
-                if row[x] != WALL:
-                    if level < 10:
-                        row[x] = str(level)
-                    else:
-                        row[x] = '*'
-            debug_map[y] = row
-        return debug_map
-
     def move_enemies(self):
         in_grid = np.full((self.map.height, self.map.width), 1) 
         in_grid[self.player.y, self.player.x] = 0
 
         self.path_enemies(in_grid)
+        for enemy in self.actors[1:]:
+            nearby = compass(enemy.x, enemy.y)
+            our_path = self.paths[enemy.y, enemy.x]
+
+            if our_path > enemy.hearing_dist:
+                continue
+
+            for x, y in nearby:
+                if self.paths[y, x] <= our_path and not self.actor_collision(enemy, x, y):
+                    enemy.x = x
+                    enemy.y = y
+                    break
 
     def death(self, target):
         self.actors.remove(target)
@@ -122,10 +121,7 @@ class Engine:
         self.move_enemies()
 
         while True:
-            ui_map = self.map.map
-            self.map.map = self.debug_paths()
             self.ui.update(self.actors)
-            self.map.map = ui_map
             new_y, new_x = self.ui.handle_input(self.player.y, self.player.x)
             self.move_actor(
                 self.player, new_x, new_y
