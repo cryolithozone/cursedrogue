@@ -1,0 +1,1 @@
+Based on the first 13 phases of [Curseyou from Learn Code the Hard Way](https://lcthw.dev/learn-code-the-hard-way/curseyou-python-rogue).
