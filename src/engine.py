@@ -16,12 +16,27 @@ class Engine:
 
         self.actors = [self.player, self.enemy]
 
+    def collision(self, actor, x, y):
+        if self.map.collision(x, y):
+            return True
+        
+        for target in self.actors:
+            if target != actor and target.x == x and target.y == y:
+                return True
+            
+        return False
+    
+    def move_actor(self, actor, x, y):
+        if not self.collision(actor, x, y):
+            actor.x = x
+            actor.y = y
+
     def run(self):
         self.spawn_actors()
 
         while True:
             self.ui.update(self.actors)
             new_y, new_x = self.ui.handle_input(self.player.y, self.player.x)
-            self.map.move_player(
-                self.player, new_y, new_x
+            self.move_actor(
+                self.player, new_x, new_y
             )

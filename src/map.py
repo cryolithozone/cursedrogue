@@ -109,10 +109,8 @@ class Map:
             for x, char in enumerate(col):
                 self.map[y, x] = char
 
-    def move_player(self, player, t_y, t_x):
-        if self.map[t_y, t_x] != "#":
-            player.y = t_y
-            player.x = t_x
+    def collision(self, t_x, t_y):
+        return self.map[t_y, t_x] == "#"
 
     def draw(self, win):
         for y, row in enumerate(self.map):

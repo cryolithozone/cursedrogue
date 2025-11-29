@@ -31,14 +31,14 @@ class UI:
         self.win.clear()
         self.status.box()
         self.map.draw(self.win)
-        self.draw_status(actors[0])
+        self.draw_status(actors)
         for actor in actors:
             self.draw_actor(actor)
         self.win.refresh()
 
-    def draw_status(self, player):
-        self.status.addstr(1, 1, "Stats")
-        self.status.addstr(2, 1, f"Pos: {player.x},{player.y}")
+    def draw_status(self, actors):
+        for line, actor in enumerate(actors):
+            self.status.addstr(line+1, 1, f"Actor {line+1}, pos: {actor.x},{actor.y}")
 
     def draw_actor(self, actor):
         assert self.map.map[actor.y, actor.x] != "#", f"Attempted to draw actor inside a wall (at {actor.x},{actor.y})"
