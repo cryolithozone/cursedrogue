@@ -22,6 +22,13 @@ class Map:
         self.hunt_and_kill(grid)
         self.render_map(grid)
 
+    def spawn(self):
+        while True:
+            y = np.random.randint(0, self.height)
+            x = np.random.randint(0, self.width)
+            if self.map[y, x] == SPACE:
+                return x, y
+
     def sample_rooms(self, grid, dead_ends, size, count):
         grid = self.make_grid()
         for x, y in random.sample(dead_ends, count):
