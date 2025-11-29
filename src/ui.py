@@ -2,6 +2,8 @@ import curses
 import sys
 import numpy as np
 
+from map import WALL
+
 class UI:
     def __init__(self, stdscr, h, w, status_h):
         curses.curs_set(0)
@@ -47,7 +49,7 @@ class UI:
         self.status.addstr(1, self.width // 2, self.status_msg)
 
     def draw_actor(self, actor):
-        assert self.map.map[actor.y, actor.x] != "#", f"Attempted to draw actor inside a wall (at {actor.x},{actor.y})"
+        assert self.map.map[actor.y, actor.x] != WALL, f"Attempted to draw actor inside a wall (at {actor.x},{actor.y})"
         self.win.addstr(actor.y, actor.x, actor.symbol, curses.A_BOLD)
 
     def handle_input(self, y, x):
