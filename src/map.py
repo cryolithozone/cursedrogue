@@ -1,7 +1,7 @@
 import numpy as np
 import random
 
-WALL = "#"
+WALL = "▒"
 SPACE = " "
 
 def compass(x, y, offset=1):
@@ -110,7 +110,7 @@ class Map:
                 self.map[y, x] = char
 
     def collision(self, t_x, t_y):
-        return self.map[t_y, t_x] == "#"
+        return self.map[t_y, t_x] == WALL
 
     def draw(self, win):
         for y, row in enumerate(self.map):

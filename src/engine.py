@@ -105,7 +105,7 @@ class Engine:
 
         for i in range(0, enemy_count):
             x, y = self.map.spawn()
-            enemy = Enemy(x, y, "a")
+            enemy = Enemy(x, y, "~")
             self.actors.append(enemy)
 
     def collision(self, actor, x, y):
