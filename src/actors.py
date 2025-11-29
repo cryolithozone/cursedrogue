@@ -14,5 +14,5 @@ class Enemy:
         self.symbol = symbol
         self.name = "Worm"
         self.hp = 15
-        self.damage = 50
+        self.damage = 5
         self.hearing_dist = 5
