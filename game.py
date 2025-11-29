@@ -20,7 +20,7 @@ def draw_map(win):
         win.addstr(y, 0, "".join(row))
 
 def draw_status(status):
-    status.addstr(1, 1, "PLAYER STATS")
+    status.addstr(1, 1, "Stats")
 
 def draw_player(win, p_y, p_x):
     win.addstr(p_y, p_x, "∀", curses.A_BOLD)
@@ -69,8 +69,8 @@ def main(stdscr):
     w = 27
     h = 17
     win, status = create_ui(stdscr, w, h, 5)
-    p_x = 3
-    p_y = 3
+    p_x = 2
+    p_y = 2
 
     while True:
         update(win, status, p_y, p_x)
