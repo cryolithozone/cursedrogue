@@ -82,19 +82,19 @@ class Engine:
                     enemy.y = y
                     break
 
-    def death(self, target):
+    def death(self, actor, target):
+        self.ui.post_status(f"{actor.name} -> {target.name}: kill")
         if target == self.player:
             self.alive = False
         else:
             self.actors.remove(target)
-            self.ui.post_status(f"Killed {target.name}")
 
     def combat(self, actor, target):
-        target.hp -= actor.damage
+        target.hp = np.clip(target.hp - actor.damage, 0, 2**32, dtype=int)
         if target.hp > 0:
-            self.ui.post_status(f"Hit {target.name} for {actor.damage}")
+            self.ui.post_status(f"{actor.name} -> {target.name}: -{actor.damage}HP")
         else:
-            self.death(target)
+            self.death(actor, target)
 
     def actor_collision(self, actor, x, y):
         for target in self.actors:
@@ -159,6 +159,7 @@ class Engine:
                 elif isinstance(target_item, Armor):
                     actor.armor = target_item
                     actor.update_stats()
+                self.ui.post_status(f"{actor.name}: +{target_item.name}")
                 self.items.remove(target_item)
                 return True
             

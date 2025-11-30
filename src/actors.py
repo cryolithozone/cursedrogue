@@ -48,7 +48,7 @@ class Player:
     def update_stats(self):
         if self.armor:
             self.maxhp = 100 + self.armor.hp
-            self.hp = self.max_hp
+            self.hp = self.maxhp
         if self.weapon:
             self.damage = 5 + self.weapon.damage
 
