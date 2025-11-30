@@ -47,7 +47,9 @@ ARMOR = [
 ]
 
 class Weapon:
-    def __init__(self, name, invname, symbol, dmg, prob):
+    def __init__(self, x, y, name, invname, symbol, dmg, prob):
+        self.x = x
+        self.y = y
         self.name = name
         self.invname = invname
         self.symbol = symbol
@@ -55,7 +57,9 @@ class Weapon:
         self.prob = prob
 
 class Armor:
-    def __init__(self, name, invname, symbol, hp, prob):
+    def __init__(self, x, y, name, invname, symbol, hp, prob):
+        self.x = x
+        self.y = y
         self.name = name
         self.invname = invname
         self.symbol = symbol
