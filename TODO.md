@@ -8,10 +8,10 @@ From simple to hard(?):
 - [x] items
 - - [x] weapons
 - - [x] armor
+- [ ] proper inv management
 - [ ] healing
 - - [ ] healing items
 - - [ ] full regen places (campfire?)
-- [ ] proper inv management
 - [ ] saving inv and location after exiting and loading saves (passed as a command line argument)
 - [ ] multiple screens in a single level
 - [ ] multiple levels
