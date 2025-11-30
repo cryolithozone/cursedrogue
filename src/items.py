@@ -4,18 +4,21 @@ WEAPONS = [
         "invname": "LazGun",
         "symbol": "+",
         "dmg": 10,
+        "prob": 0.75
     },
     {
         "name": "Blaster Gun",
         "invname": "BlazGun",
         "symbol": "¬",
         "dmg": 25,
+        "prob": 0.2
     },
     {
         "name": "Rifle",
         "invname": "Rifle",
         "symbol": "⊢",
         "dmg": 50,
+        "prob": 0.05
     }
 ]
 
@@ -25,31 +28,36 @@ ARMOR = [
         "invname": "LArmor", 
         "symbol": "^",
         "hp": 10,
+        "prob": 0.7
     },
     {
         "name": "Battle Armor",
         "invname": "BArmor", 
         "symbol": "Ʌ",
-        "hp": 25
+        "hp": 25,
+        "prob": 0.25
     },
     {
         "name": "Tank Armor",
         "invname": "TArmor",
         "symbol": "A",
-        "hp": 50
+        "hp": 50,
+        "prob": 0.05
     }
 ]
 
 class Weapon:
-    def __init__(self, stats):
-        self.name = stats["name"]
-        self.invname = stats["invname"]
-        self.symbol = stats["symbol"]
-        self.dmg = stats["dmg"]
+    def __init__(self, name, invname, symbol, dmg, prob):
+        self.name = name
+        self.invname = invname
+        self.symbol = symbol
+        self.dmg = dmg
+        self.prob = prob
 
 class Armor:
-    def __init__(self, stats):
-        self.name = stats["name"]
-        self.invname = stats["invname"]
-        self.symbol = stats["symbol"]
-        self.hp = stats["hp"]
+    def __init__(self, name, invname, symbol, hp, prob):
+        self.name = name
+        self.invname = invname
+        self.symbol = symbol
+        self.hp = hp
+        self.prob = prob
