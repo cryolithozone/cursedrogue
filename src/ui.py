@@ -49,12 +49,19 @@ class UI:
         self.status.addstr(1, 1, f"{player.name}")
         self.status.addstr(2, 1, f"{player.hp}/{player.maxhp} HP")
         self.status.addstr(3, 1, f"{player.damage} DMG")
+        self.status.addstr(4, 1, "Inv:")
+        self.status.addstr(5, 1, f"{player.weapon.symbol if player.weapon else " "}")
+        self.status.addstr(5, 2, f"{player.armor.symbol if player.armor else " "}")
         for y, message in enumerate(self.message_queue):
             self.status.addstr(y + 1, self.width // 2, message)
 
     def draw_actor(self, actor):
         assert self.map.map[actor.y, actor.x] != WALL, f"Attempted to draw actor inside a wall (at {actor.x},{actor.y})"
         self.win.addstr(actor.y, actor.x, actor.symbol, curses.A_BOLD)
+
+    def draw_item(self, item):
+        assert self.map.map[item.y, item.x] != WALL, f"Attempted to draw item inside a wall (at {item.x},{item.y})"
+        self.win.addstr(item.y, item.x, item.symbol, curses.COLOR_YELLOW)
 
     def handle_input(self, y, x):
         ch = self.win.getch()
