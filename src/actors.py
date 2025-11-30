@@ -38,7 +38,7 @@ class Player:
         self.x = x
         self.y = y
         self.symbol = "∀"
-        self.name = "Nýionn"
+        self.name = "Óbhoen"
         self.weapon = None
         self.armor = None
         self.hp = 100
