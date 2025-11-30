@@ -3,21 +3,21 @@ WEAPONS = [
         "name": "Laser Gun",
         "invname": "LazGun",
         "symbol": "+",
-        "dmg": 10,
+        "damage": 10,
         "prob": 0.75
     },
     {
         "name": "Blaster Gun",
         "invname": "BlazGun",
         "symbol": "¬",
-        "dmg": 25,
+        "damage": 25,
         "prob": 0.2
     },
     {
         "name": "Rifle",
         "invname": "Rifle",
         "symbol": "⊢",
-        "dmg": 50,
+        "damage": 50,
         "prob": 0.05
     }
 ]
@@ -47,13 +47,13 @@ ARMOR = [
 ]
 
 class Weapon:
-    def __init__(self, x, y, name, invname, symbol, dmg, prob):
+    def __init__(self, x, y, name, invname, symbol, damage, prob):
         self.x = x
         self.y = y
         self.name = name
         self.invname = invname
         self.symbol = symbol
-        self.dmg = dmg
+        self.damage = damage
         self.prob = prob
 
 class Armor:

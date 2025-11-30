@@ -1,6 +1,7 @@
 from map import Map, compass, SPACE, WALL
 from actors import Player, Enemy, ENEMIES
 import numpy as np
+from items import WEAPONS, ARMOR, Weapon, Armor
 
 PATH_LIMIT = 1000
 
@@ -13,7 +14,10 @@ class Engine:
         self.width = self.map.width
         self.paths = np.full((self.height, self.width), PATH_LIMIT, dtype=int)
         self.alive = True
-        self.spawn_rate = 0.1
+        self.enemy_spawn_rate = 0.1
+        self.item_spawn_rate = 0.005
+        self.actors = []
+        self.items = []
 
     # Gotta study this all
     def add_neighbors(self, neighbors, closed, near_y, near_x):
@@ -98,6 +102,12 @@ class Engine:
                 return target
         return None
     
+    def item_collision(self, actor, x, y):
+        for target in self.items:
+            if target.x == x and target.y == y:
+                return target
+        return None
+    
     def spawn_player(self):
         x, y = self.map.spawn()
         self.player = Player(x, y)
@@ -113,14 +123,44 @@ class Engine:
             enemy = Enemy(x, y, **enemy_kwargs)
             self.actors.append(enemy)
 
+    def spawn_weapons(self, item_count=1):
+        probs = list(map(lambda d: d["prob"], WEAPONS))
+
+        for i in range(item_count):
+            x, y = self.map.spawn()
+            weapon_kwargs = np.random.choice(WEAPONS, p=probs)
+            weapon = Weapon(x, y, **weapon_kwargs)
+            self.items.append(weapon)
+
+    def spawn_armor(self, item_count=1):
+        probs = list(map(lambda d: d["prob"], ARMOR))
+
+        for i in range(item_count):
+            x, y = self.map.spawn()
+            armor_kwargs = np.random.choice(ARMOR, p=probs)
+            armor = Armor(x, y, **armor_kwargs)
+            self.items.append(armor)
+
     def collision(self, actor, x, y):
         if self.map.collision(x, y):
             return True
         
-        target = self.actor_collision(actor, x, y)
-        if target:
-            self.combat(actor, target)
+        target_actor = self.actor_collision(actor, x, y)
+        if target_actor:
+            self.combat(actor, target_actor)
             return True
+        
+        target_item = self.item_collision(actor, x, y)
+        if target_item:
+            if isinstance(actor, Player):
+                if isinstance(target_item, Weapon):
+                    actor.weapon = target_item
+                    actor.update_stats()
+                elif isinstance(target_item, Armor):
+                    actor.armor = target_item
+                    actor.update_stats()
+                self.items.remove(target_item)
+                return True
             
         return False
     
@@ -132,20 +172,27 @@ class Engine:
     def run(self):
         self.spawn_player()
         self.spawn_actors(5)
+        self.spawn_armor(2)
+        self.spawn_weapons(4)
         self.move_enemies()
 
         while self.alive:
-            self.ui.update(self.actors)
+            self.ui.update(self.actors, self.items)
             new_y, new_x = self.ui.handle_input(self.player.y, self.player.x)
             self.move_actor(
                 self.player, new_x, new_y
             )
             self.move_enemies()
-            if np.random.random() < self.spawn_rate:
+            if np.random.random() < self.enemy_spawn_rate:
                 self.spawn_actors()
+            if np.random.random() < self.item_spawn_rate:
+                if np.random.random() < 0.5:
+                    self.spawn_armor()
+                else:
+                    self.spawn_weapons()
 
         ch = self.ui.win.getch()
         while ch != ord("q"):
             self.ui.post_status("Died... hit q to quit")
-            self.ui.update(self.actors)
+            self.ui.update(self.actors, self.items)
             ch = self.ui.win.getch()

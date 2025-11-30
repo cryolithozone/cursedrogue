@@ -30,12 +30,14 @@ class UI:
     def set_map(self, ui_map):
         self.map = ui_map
 
-    def update(self, actors):
+    def update(self, actors, items):
         assert self.map, "No map!"
         self.win.clear()
         self.status.box()
         self.map.draw(self.win)
         self.draw_status(actors[0])
+        for item in items:
+            self.draw_item(item)
         for actor in actors:
             self.draw_actor(actor)
         self.win.refresh()
@@ -61,7 +63,7 @@ class UI:
 
     def draw_item(self, item):
         assert self.map.map[item.y, item.x] != WALL, f"Attempted to draw item inside a wall (at {item.x},{item.y})"
-        self.win.addstr(item.y, item.x, item.symbol, curses.COLOR_YELLOW)
+        self.win.addstr(item.y, item.x, item.symbol, curses.A_BOLD)
 
     def handle_input(self, y, x):
         ch = self.win.getch()

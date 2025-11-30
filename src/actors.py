@@ -46,9 +46,11 @@ class Player:
         self.damage = 5
 
     def update_stats(self):
-        self.max_hp = 100 + self.armor.hp
-        self.hp = self.max_hp
-        self.dmg = 5 + self.weapon.damage
+        if self.armor:
+            self.max_hp = 100 + self.armor.hp
+            self.hp = self.max_hp
+        if self.weapon:
+            self.damage = 5 + self.weapon.damage
 
 class Enemy:
     def __init__(self, x, y, symbol, name, hp, damage, hearing_dist, prob):
