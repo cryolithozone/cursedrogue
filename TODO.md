@@ -5,13 +5,14 @@ From simple to hard(?):
 - [x] message queue; newest messages push oldest messages down
 - [x] different enemies
 - [x] continuous enemy span
-- [ ] items
-- - [ ] weapons
-- - [ ] armor
-- healing
+- [x] items
+- - [x] weapons
+- - [x] armor
+- [ ] healing
 - - [ ] healing items
 - - [ ] full regen places (campfire?)
-- [ ] saving items and location after exiting and loading saves (passed as a command line argument)
+- [ ] proper inv management
+- [ ] saving inv and location after exiting and loading saves (passed as a command line argument)
 - [ ] multiple screens in a single level
 - [ ] multiple levels
 - [ ] enemy difficulty progression
