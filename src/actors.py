@@ -1,7 +1,7 @@
 ENEMIES = [
     {
-        "name": "Worm",
-        "symbol": "~",
+        "name": "CDrone",
+        "symbol": "o",
         "hp": 10,
         "damage": 1,
         "hearing_dist": 3,
@@ -16,7 +16,7 @@ ENEMIES = [
         "prob": 0.25
     },
     {
-        "name": "Skeleton",
+        "name": "SDrone",
         "symbol": "T",
         "hp": 40,
         "damage": 10,
@@ -24,7 +24,7 @@ ENEMIES = [
         "prob": 0.1
     },
     {
-        "name": "Gargoyle",
+        "name": "GDrone",
         "symbol": "Ý",
         "hp": 200,
         "damage": 30,
@@ -39,9 +39,16 @@ class Player:
         self.y = y
         self.symbol = "∀"
         self.name = "Nýionn"
+        self.weapon = None
+        self.armor = None
         self.hp = 100
         self.maxhp = 100
-        self.damage = 10
+        self.damage = 5
+
+    def update_stats(self):
+        self.max_hp = 100 + self.armor.hp
+        self.hp = self.max_hp
+        self.dmg = 5 + self.weapon.damage
 
 class Enemy:
     def __init__(self, x, y, symbol, name, hp, damage, hearing_dist, prob):
